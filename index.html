@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090d13">
+    <title>LAST LIGHT // Arena</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="topbar">
+        <a class="wordmark" href="#" aria-label="Last Light home"><span class="brand-mark">L</span> LAST LIGHT <span class="brand-divider">/</span> <span class="brand-subtitle">ARENA SIMULATION</span></a>
+        <div class="header-actions">
+          <div class="live-indicator"><span></span> SYSTEM ONLINE</div>
+          <button id="sound-toggle" class="sound-toggle" type="button" aria-label="Mute game sounds" aria-pressed="true"><span aria-hidden="true">♫</span> SOUND ON</button>
+        </div>
+      </header>
+
+      <section class="game-layout" aria-label="Arena game">
+        <div class="game-column">
+          <div class="arena-frame">
+            <canvas id="game-canvas" aria-label="First-person arena game"></canvas>
+            <div class="scanlines" aria-hidden="true"></div>
+            <div class="arena-label"><span class="tiny-dot"></span> TRAINING GROUND <span class="label-divider">/</span> SECTOR 07</div>
+            <div class="crosshair" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
+            <div class="hit-marker" id="hit-marker" aria-hidden="true">✦</div>
+            <div class="damage-flash" id="damage-flash" aria-hidden="true"></div>
+            <div class="start-screen" id="start-screen">
+              <div class="start-card">
+                <span class="eyebrow">COMBAT SIMULATION 01</span>
+                <h1>LAST<br><em>LIGHT</em></h1>
+                <p>One arena. One opponent.<br>See who makes it out.</p>
+                <button id="start-button" class="start-button" type="button"><span>▶</span> ENTER THE ARENA</button>
+                <div class="start-note">BEST PLAYED FULL SCREEN</div>
+              </div>
+            </div>
+            <div class="end-screen hidden" id="end-screen">
+              <div class="end-card">
+                <span class="eyebrow" id="end-eyebrow">SIMULATION COMPLETE</span>
+                <h2 id="end-title">VICTORY</h2>
+                <p id="end-copy">The arena is yours.</p>
+                <button id="restart-button" class="start-button" type="button"><span>↻</span> PLAY AGAIN</button>
+              </div>
+            </div>
+            <div class="mobile-hint" id="mobile-hint">Use the buttons below to move and fire</div>
+          </div>
+
+          <div class="bottom-hud">
+            <div class="health-panel">
+              <div class="hud-label"><span>YOUR VITALS</span><strong id="health-value">100</strong></div>
+              <div class="meter"><span id="health-meter"></span></div>
+            </div>
+            <div class="center-status"><span class="status-dot"></span><span id="status-text">AWAITING DEPLOYMENT</span></div>
+            <div class="ammo-panel">
+              <div class="hud-label"><span>ENERGY CELLS</span><strong><span id="ammo-value">12</span><small> / 12</small></strong></div>
+              <div class="ammo-cells" id="ammo-cells" aria-label="12 energy cells"></div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="side-panel">
+          <div class="panel-heading"><span class="panel-kicker">MISSION BRIEF</span><span class="mission-number">01 / 01</span></div>
+          <h2>THE<br>LAST ONE</h2>
+          <p class="mission-copy">Neutralize the combat drone before it takes you down. No backup. No second chances.</p>
+
+          <div class="opponent-card">
+            <div class="opponent-top"><span class="panel-kicker">HOSTILE SIGNAL</span><span class="target-tag">TARGET 01</span></div>
+            <div class="opponent-profile">
+              <div class="opponent-avatar" aria-hidden="true"><div class="avatar-eye"></div><div class="avatar-core"></div></div>
+              <div><strong>WARDEN-9</strong><span>AUTONOMOUS COMBAT UNIT</span></div>
+            </div>
+            <div class="enemy-health-label"><span>ARMOR INTEGRITY</span><strong id="enemy-health-value">100%</strong></div>
+            <div class="meter enemy-meter"><span id="enemy-health-meter"></span></div>
+          </div>
+
+          <div class="controls">
+            <div class="panel-kicker">FIELD CONTROLS</div>
+            <div class="control-row"><div class="key-group"><kbd>↑</kbd><div><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></div></div><span>MOVE &amp; TURN</span></div>
+            <div class="control-row"><kbd class="space-key">SPACE</kbd><span>FIRE WEAPON</span></div>
+            <div class="control-row"><kbd class="space-key">R</kbd><span>RELOAD CELLS</span></div>
+          </div>
+
+          <div class="mission-footer"><span>SIM v2.04</span><span>GOOD LUCK, PILOT.</span></div>
+        </aside>
+      </section>
+      <footer class="page-footer"><span>LAST LIGHT <b>© 2089</b></span><span>VIRTUAL COMBAT TRAINING DIVISION</span><span class="footer-coords">35° 41' 22.4" N&nbsp;&nbsp; 139° 41' 30.1" E</span></footer>
+    </main>
+    <script src="game.js"></script>
+  </body>
+</html>
